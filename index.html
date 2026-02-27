@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紫微斗数出海研究报告</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #6B3FA0;
+      --primary-light: #9B6FD0;
+      --primary-dark: #4A2070;
+      --accent: #C9A227;
+      --accent-light: #F0D070;
+      --bg: #0F0A1E;
+      --bg-card: #1A1230;
+      --bg-card2: #221845;
+      --text: #E8E0F5;
+      --text-muted: #A090C0;
+      --border: #3A2860;
+      --success: #4CAF50;
+      --info: #2196F3;
+      --warning: #FF9800;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #1a0a3a 0%, #2d1060 50%, #1a0a3a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at center, rgba(107,63,160,0.15) 0%, transparent 60%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(201,162,39,0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    header h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #E8D5FF, #C9A227, #E8D5FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+    .header-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .header-stat {
+      text-align: center;
+    }
+    .header-stat .num {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-light);
+      display: block;
+    }
+    .header-stat .label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .nav-inner a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 14px 18px;
+      font-size: 14px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-inner a:hover, .nav-inner a.active {
+      color: var(--accent-light);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    /* ===== SECTION ===== */
+    .section {
+      margin-bottom: 56px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent-light);
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ===== GRID ===== */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+    /* ===== STAT CARDS ===== */
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .stat-card .stat-num {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent-light);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .stat-card .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .stat-card .stat-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      opacity: 0.7;
+    }
+
+    /* ===== CHART CONTAINERS ===== */
+    .chart-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .chart-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .chart-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    canvas { max-height: 320px; }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary), var(--accent), var(--primary));
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .timeline-date {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .timeline-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== TABLE ===== */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: var(--bg-card2);
+      color: var(--accent-light);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+    }
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+    tr:hover td { background: rgba(107,63,160,0.08); }
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tag-green { background: rgba(76,175,80,0.15); color: #81C784; border: 1px solid rgba(76,175,80,0.3); }
+    .tag-blue { background: rgba(33,150,243,0.15); color: #64B5F6; border: 1px solid rgba(33,150,243,0.3); }
+    .tag-orange { background: rgba(255,152,0,0.15); color: #FFB74D; border: 1px solid rgba(255,152,0,0.3); }
+    .tag-purple { background: rgba(107,63,160,0.2); color: #CE93D8; border: 1px solid rgba(107,63,160,0.4); }
+
+    /* ===== CASE CARDS ===== */
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .case-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, rgba(107,63,160,0.2), transparent);
+      border-radius: 0 12px 0 80px;
+    }
+    .case-num {
+      font-size: 40px;
+      font-weight: 900;
+      color: rgba(107,63,160,0.3);
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      line-height: 1;
+    }
+    .case-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .case-type {
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .case-metrics {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .case-metric {
+      text-align: center;
+    }
+    .case-metric .val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-light);
+      display: block;
+    }
+    .case-metric .key {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .case-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== CHALLENGE CARDS ===== */
+    .challenge-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .challenge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .challenge-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .challenge-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== TREND CARDS ===== */
+    .trend-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .trend-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .trend-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .trend-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== CONCEPT TABLE ===== */
+    .concept-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .concept-original {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary-light);
+      min-width: 100px;
+    }
+    .concept-arrow {
+      color: var(--accent);
+      font-size: 18px;
+    }
+    .concept-translated {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .header-stats { gap: 20px; }
+      .header-stat .num { font-size: 22px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* ===== INTRO TEXT ===== */
+    .intro-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      padding: 20px;
+      background: rgba(107,63,160,0.08);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* ===== MARKET REGION ===== */
+    .market-region {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .market-region-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .market-region-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .market-region-status {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 10px;
+    }
+    .status-mature { background: rgba(76,175,80,0.15); color: #81C784; }
+    .status-growing { background: rgba(33,150,243,0.15); color: #64B5F6; }
+    .status-emerging { background: rgba(255,152,0,0.15); color: #FFB74D; }
+    .market-bar-bg {
+      background: var(--bg-card2);
+      border-radius: 4px;
+      height: 8px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    .market-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 1s ease;
+    }
+    .market-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-badge">深度研究报告 · 2026 · 项目方：TASKYO</div>
+    <h1>紫微斗数出海</h1>
+    <p>从千年命理智慧到全球灵性市场——中国传统命理学的国际化传播路径研究</p>
+    <div class="header-stats">
+      <div class="header-stat">
+        <span class="num">1800亿+</span>
+        <span class="label">全球灵性市场规模（美元）</span>
+      </div>
+      <div class="header-stat">
+        <span class="num">30亿+</span>
+        <span class="label">TikTok #fengshui播放量</span>
+      </div>
+      <div class="header-stat">
+        <span class="num">64国</span>
+        <span class="label">紫微斗数教学覆盖国家</span>
+      </div>
+      <div class="header-stat">
+        <span class="num">1000年</span>
+        <span class="label">紫微斗数传承历史</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#overview" class="active">概述</a>
+    <a href="#history">历史脉络</a>
+    <a href="#market">目标市场</a>
+    <a href="#channels">出海渠道</a>
+    <a href="#cases">典型案例</a>
+    <a href="#localization">本地化策略</a>
+    <a href="#data">市场数据</a>
+    <a href="#challenges">挑战与困境</a>
+    <a href="#trends">未来趋势</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section class="section" id="overview">
+    <div class="section-header">
+      <div class="section-icon">☯</div>
+      <div>
+        <div class="section-title">什么是紫微斗数出海</div>
+        <div class="section-subtitle">传统命理学走向世界的现象综述</div>
+      </div>
+    </div>
+
+    <p class="intro-text">
+      紫微斗数（Zi Wei Dou Shu，英译 Purple Star Astrology）是中国最重要的传统命理学体系之一，相传由宋代道士陈抟（希夷）创立，距今约一千年历史。它以紫微星为核心，结合十四主星与十二宫位，构建出一套精密的命运推演体系。近年来，随着全球灵性消费市场的兴起、华人移民的文化传播以及AI技术的赋能，紫微斗数正以前所未有的速度走向国际舞台，形成了从教育培训、数字应用到文化产品的多元出海格局。
+    </p>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <span class="stat-num">1801.8亿</span>
+        <div class="stat-label">全球灵性市场规模</div>
+        <div class="stat-desc">2024年，美元计价</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">2490亿</span>
+        <div class="stat-label">预计2032年市场规模</div>
+        <div class="stat-desc">年复合增长率约4.1%</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">850万</span>
+        <div class="stat-label">AI玄学App用户数</div>
+        <div class="stat-desc">Moonly App全球用户</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">30%</span>
+        <div class="stat-label">FateTell复购率</div>
+        <div class="stat-desc">AI命理产品用户黏性</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;" class="grid-2">
+      <div class="chart-container">
+        <div class="chart-title">紫微斗数出海产品类型分布</div>
+        <div class="chart-desc">按市场参与者数量与活跃度估算</div>
+        <canvas id="chartProductType"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">全球灵性市场规模趋势（亿美元）</div>
+        <div class="chart-desc">2020-2032年预测数据</div>
+        <canvas id="chartMarketSize"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HISTORY ===== -->
+  <section class="section" id="history">
+    <div class="section-header">
+      <div class="section-icon">📜</div>
+      <div>
+        <div class="section-title">历史传播脉络</div>
+        <div class="section-subtitle">从宋代起源到全球数字化传播的千年演变</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">宋代（约10-11世纪）</div>
+            <div class="timeline-title">紫微斗数创立</div>
+            <div class="timeline-body">相传由道士陈抟（希夷）创立，以紫微星为核心，建立十四主星与十二宫位体系，奠定命理推演基础。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">15世纪起</div>
+            <div class="timeline-title">随华人移民传入东南亚</div>
+            <div class="timeline-body">华人移民将风水、八字、紫微斗数等命理文化带入东南亚，在马来西亚、新加坡、印尼等地华人社区扎根，形成稳固的文化传承。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">20世纪中后期</div>
+            <div class="timeline-title">香港台湾成为传播中心</div>
+            <div class="timeline-body">香港成为中西文化交汇点，王亭之等大师创立中州派，推动紫微斗数现代化。台湾出现大量教学机构，形成系统化传授体系。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">1990年代</div>
+            <div class="timeline-title">进入欧美视野</div>
+            <div class="timeline-body">随华人移民增加，紫微斗数进入北美和欧洲华人社区。哈佛、伯克利等20余所高校开设易经与风水课程，亚马逊出现英文命理书籍。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2015-2020年</div>
+            <div class="timeline-title">在线教育与社媒传播</div>
+            <div class="timeline-body">YouTube、Facebook等平台兴起，东南亚和台湾命理师开始制作英文教学内容，在线课程覆盖全球华人及英语学习者。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2021年至今</div>
+            <div class="timeline-title">AI赋能与产业化出海</div>
+            <div class="timeline-body">AI技术与命理结合，FateTell等产品面向海外市场。TikTok推动玄学内容全球传播，产业化运营团队涌现，出海进入新阶段。</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="chart-container" style="margin-bottom: 20px;">
+          <div class="chart-title">紫微斗数主要流派</div>
+          <div class="chart-desc">各流派在海外传播的影响力对比</div>
+          <canvas id="chartSchools"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-title">核心体系简介</div>
+          <p>紫微斗数以<strong style="color:var(--accent-light)">十四主星</strong>（紫微、天机、太阳、武曲、天同、廉贞、天府、太阴、贪狼、巨门、天相、天梁、七杀、破军）为核心，结合<strong style="color:var(--accent-light)">十二宫位</strong>（命宫、财帛宫、官禄宫等）和<strong style="color:var(--accent-light)">四化</strong>（化禄、化权、化科、化忌），构建出覆盖人生各维度的命运分析框架。其英文名"Purple Star Astrology"在国际市场已具备一定知名度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARKET ===== -->
+  <section class="section" id="market">
+    <div class="section-header">
+      <div class="section-icon">🌍</div>
+      <div>
+        <div class="section-title">主要目标市场分析</div>
+        <div class="section-subtitle">按地区划分的市场成熟度与发展潜力</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 24px;">
+      <div class="chart-container">
+        <div class="chart-title">各地区市场规模与成熟度</div>
+        <div class="chart-desc">综合华人人口、消费意愿、文化接受度评估</div>
+        <canvas id="chartRegion"></canvas>
+      </div>
+      <div>
+        <div class="market-region" style="margin-bottom: 12px;">
+          <div class="market-region-header">
+            <div class="market-region-name">🇸🇬🇲🇾 东南亚华人市场</div>
+            <span class="market-region-status status-mature">最成熟</span>
+          </div>
+          <div class="market-bar-bg"><div class="market-bar-fill" style="width:90%"></div></div>
+          <div class="market-desc">东南亚约3000万华人，文化认同强，接受度高。马来西亚、新加坡、印尼、泰国是核心市场。需求涵盖事业规划、婚姻感情、风水布局，消费意愿强烈。</div>
+        </div>
+        <div class="market-region" style="margin-bottom: 12px;">
+          <div class="market-region-header">
+            <div class="market-region-name">🇺🇸🇬🇧 欧美华人市场</div>
+            <span class="market-region-status status-growing">快速增长</span>
+          </div>
+          <div class="market-bar-bg"><div class="market-bar-fill" style="width:65%"></div></div>
+          <div class="market-desc">北美华人约500万，欧洲约200万，高学历高收入，愿意为高质量英文服务付费。主要通过在线平台和社交媒体触达。</div>
+        </div>
+        <div class="market-region" style="margin-bottom: 12px;">
+          <div class="market-region-header">
+            <div class="market-region-name">🇺🇸🇩🇪 欧美非华人市场</div>
+            <span class="market-region-status status-emerging">新兴蓝海</span>
+          </div>
+          <div class="market-bar-bg"><div class="market-bar-fill" style="width:45%"></div></div>
+          <div class="market-desc">Z世代对东方神秘主义感兴趣，视命理为"心理疗愈"工具。需要文化转译，将"命理"包装为"自我探索工具"。Moonly App美国用户占收入50%以上。</div>
+        </div>
+        <div class="market-region">
+          <div class="market-region-header">
+            <div class="market-region-name">🇯🇵🇰🇷 日韩市场</div>
+            <span class="market-region-status status-emerging">潜力市场</span>
+          </div>
+          <div class="market-bar-bg"><div class="market-bar-fill" style="width:35%"></div></div>
+          <div class="market-desc">日本有汉字文化基础，对东方命理有接受度。韩国年轻人热衷MBTI等性格测试，命理服务有类似需求。已有韩语版紫微斗数软件上线。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">目标用户群体画像</div>
+      <div class="chart-desc">按年龄段与消费动机分布</div>
+      <canvas id="chartUsers" style="max-height: 260px;"></canvas>
+    </div>
+  </section>
+
+  <!-- ===== CHANNELS ===== -->
+  <section class="section" id="channels">
+    <div class="section-header">
+      <div class="section-icon">📡</div>
+      <div>
+        <div class="section-title">主要出海渠道</div>
+        <div class="section-subtitle">教育培训、数字产品、社交媒体、实体出版四大路径</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 24px;">
+      <div class="chart-container">
+        <div class="chart-title">出海渠道类型分布</div>
+        <div class="chart-desc">按活跃机构数量与市场影响力</div>
+        <canvas id="chartChannels"></canvas>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-title">🎓 教育培训机构</div>
+          <p>ISZN国际紫微学会（台湾）已开设50届课程，推出全英文YouTube频道ISZN Global；新加坡Master Sean Chan提供$488/月的英文课程；马来西亚Mason Geomancy开设RM 8300的英文课程；ziwei.asia提供英、普、粤、闽、马来、韩语六语言版本课程，覆盖64个国家。</p>
+        </div>
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-title">📱 数字应用产品</div>
+          <p>英文版紫微斗数排盘APP（Flying Star Zi Wei Dou Shu EN）已在Google Play上架；FateTell以AI解读八字命理，面向海外华人和欧美年轻人；多款中英双语命理APP覆盖iOS和Android平台，提供自动化排盘与解读服务。</p>
+        </div>
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-title">📲 社交媒体传播</div>
+          <p>TikTok #fengshui话题播放量突破30亿次；YouTube上多位东南亚命理师制作英文教学内容；马来西亚命理师在Facebook和Instagram活跃运营，粉丝覆盖全球；Apple Podcast上已有英文版紫微斗数播客节目。</p>
+        </div>
+        <div class="card">
+          <div class="card-title">📚 实体书籍与出版</div>
+          <p>亚马逊上超过4万本带"Fengshui"关键词的书籍，多本英文版紫微斗数专著已出版；台湾作者在亚马逊出版的英文紫微斗数书籍获得国际读者关注；东南亚华人书店广泛销售多语言命理书籍。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>机构/产品</th>
+            <th>所在地</th>
+            <th>渠道类型</th>
+            <th>语言覆盖</th>
+            <th>定价参考</th>
+            <th>目标市场</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ISZN国际紫微学会</strong></td>
+            <td>台湾</td>
+            <td><span class="tag tag-blue">教育培训</span></td>
+            <td>中文、英文</td>
+            <td>NT$3,980-9,800</td>
+            <td>全球华人、英语学习者</td>
+          </tr>
+          <tr>
+            <td><strong>Master Sean Chan</strong></td>
+            <td>新加坡</td>
+            <td><span class="tag tag-blue">教育培训</span></td>
+            <td>英文</td>
+            <td>$488/月 x 3期</td>
+            <td>英语圈全球用户</td>
+          </tr>
+          <tr>
+            <td><strong>Mason Geomancy</strong></td>
+            <td>马来西亚</td>
+            <td><span class="tag tag-blue">教育培训</span></td>
+            <td>英文</td>
+            <td>RM 8,300</td>
+            <td>东南亚、英语圈</td>
+          </tr>
+          <tr>
+            <td><strong>ziwei.asia</strong></td>
+            <td>东南亚</td>
+            <td><span class="tag tag-blue">教育培训</span></td>
+            <td>6种语言</td>
+            <td>按课程定价</td>
+            <td>东南亚多国</td>
+          </tr>
+          <tr>
+            <td><strong>FateTell</strong></td>
+            <td>中国（杭州）</td>
+            <td><span class="tag tag-green">AI产品</span></td>
+            <td>英文为主</td>
+            <td>$19.99-$39.99</td>
+            <td>海外华人、欧美年轻人</td>
+          </tr>
+          <tr>
+            <td><strong>Flying Star ZWDS EN</strong></td>
+            <td>国际</td>
+            <td><span class="tag tag-green">移动APP</span></td>
+            <td>英文</td>
+            <td>免费/内购</td>
+            <td>全球英语用户</td>
+          </tr>
+          <tr>
+            <td><strong>ISZN Global (YouTube)</strong></td>
+            <td>台湾</td>
+            <td><span class="tag tag-orange">社交媒体</span></td>
+            <td>英文</td>
+            <td>免费</td>
+            <td>全球英语学习者</td>
+          </tr>
+          <tr>
+            <td><strong>Dear Modern</strong></td>
+            <td>美国</td>
+            <td><span class="tag tag-orange">内容创作</span></td>
+            <td>英文</td>
+            <td>免费/带货</td>
+            <td>欧美用户（330万粉丝）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== CASES ===== -->
+  <section class="section" id="cases">
+    <div class="section-header">
+      <div class="section-icon">🏆</div>
+      <div>
+        <div class="section-title">典型成功案例</div>
+        <div class="section-subtitle">紫微斗数及相关玄学出海的标杆案例深度解析</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="case-card">
+        <div class="case-num">01</div>
+        <div class="case-type">教育培训 · 台湾</div>
+        <div class="case-title">ISZN 国际紫微学会</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="val">50届</span><span class="key">课程期数</span></div>
+          <div class="case-metric"><span class="val">全英文</span><span class="key">YouTube频道</span></div>
+          <div class="case-metric"><span class="val">64国</span><span class="key">学员覆盖</span></div>
+        </div>
+        <div class="case-desc">由大耕老师主导，推出ISZN Global全英文YouTube频道，将原有紫微斗数内容重新制作为国际版。课程强调抛弃死记硬背，建立个人化解盘SOP，吸引全球华人及英语学习者。已认证培育数百名命理师，形成完整的教学生态。</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">02</div>
+        <div class="case-type">AI命理产品 · 中国</div>
+        <div class="case-title">FateTell</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="val">30%</span><span class="key">复购率</span></div>
+          <div class="case-metric"><span class="val">$39.99</span><span class="key">旗舰产品定价</span></div>
+          <div class="case-metric"><span class="val">1年</span><span class="key">实现盈亏平衡</span></div>
+        </div>
+        <div class="case-desc">创始人西元2024年从香港移居杭州创业，以AI解读传统八字命理，将中国古老智慧转化为现代人能接受的"自我探索工具"。目标用户为海外华人和欧美年轻人，女性用户占比近60%。推出"命之书"（$39.99）和"运之书"（$19.99），完成种子轮融资。</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">03</div>
+        <div class="case-type">玄学电商 · 国际</div>
+        <div class="case-title">Karma and Luck</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="val">1610万</span><span class="key">年营收（美元）</span></div>
+          <div class="case-metric"><span class="val">40倍</span><span class="key">产品溢价</span></div>
+          <div class="case-metric"><span class="val">$2000</span><span class="key">水晶树售价</span></div>
+        </div>
+        <div class="case-desc">将风水玄学理念融入每款产品，一棵成本仅几十元的水晶风水树在海外售价高达2000美元，溢价超过40倍。核心策略是将"风水玄学"翻译成"空间能量学"，降低文化壁垒，吸引西方灵性消费者。</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">04</div>
+        <div class="case-type">文化饰品 · 国际</div>
+        <div class="case-title">Buddha Stones</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="val">800万</span><span class="key">年销售额（美元）</span></div>
+          <div class="case-metric"><span class="val">30倍</span><span class="key">产品溢价</span></div>
+          <div class="case-metric"><span class="val">2015年</span><span class="key">创立时间</span></div>
+        </div>
+        <div class="case-desc">走文化融合路线，将藏传佛教元素融入现代饰品设计，年销售额突破800万美元，产品溢价超过30倍。通过"能量饰品"概念，成功打入欧美灵性消费市场，成为东方玄学出海的标杆品牌。</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">05</div>
+        <div class="case-type">内容创作 · 美国</div>
+        <div class="case-title">Dear Modern（华人风水博主）</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="val">330万</span><span class="key">社媒粉丝</span></div>
+          <div class="case-metric"><span class="val">130万</span><span class="key">单视频播放量</span></div>
+          <div class="case-metric"><span class="val">全英文</span><span class="key">内容语言</span></div>
+        </div>
+        <div class="case-desc">原本是普通家居设计师，在社交平台分享设计作品反响平平。转型用中国风水理念改造房屋，详细讲解房门朝向、院墙修建、家具摆放对运势的影响，迅速引发海外网友关注，粉丝突破330万，成为风水内容出海的成功样本。</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">06</div>
+        <div class="case-type">AI玄学App · 国际</div>
+        <div class="case-title">Moonly App</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="val">850万</span><span class="key">全球用户</span></div>
+          <div class="case-metric"><span class="val">1200万</span><span class="key">累计收入（美元）</span></div>
+          <div class="case-metric"><span class="val">50%+</span><span class="key">美国市场占比</span></div>
+        </div>
+        <div class="case-desc">利用AI算法生成个性化星盘解读，分析性格、命运、优劣势，配合每日运势、冥想课程、塔罗牌等功能，完成一整套玄学体验。用户主要来自美国、英国、德国、俄罗斯，美国市场占收入一半以上，是东方玄学出海的重要参照。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOCALIZATION ===== -->
+  <section class="section" id="localization">
+    <div class="section-header">
+      <div class="section-icon">🔄</div>
+      <div>
+        <div class="section-title">文化本地化策略</div>
+        <div class="section-subtitle">跨越文化隔阂的核心方法论</div>
+      </div>
+    </div>
+
+    <p class="intro-text">
+      文化本地化是紫微斗数及相关玄学出海最关键的策略环节。中国卖家们摸索出了一套"概念转换"策略：将东方命理的核心概念重新包装为西方受众熟悉的语言体系，从而降低文化壁垒，实现跨文化传播。
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:15px;color:var(--accent-light);margin-bottom:16px;">核心概念转换对照表</h3>
+        <div class="concept-row">
+          <span class="concept-original">风水</span>
+          <span class="concept-arrow">→</span>
+          <span class="concept-translated">空间能量学 / 环境心理学（Feng Shui / Space Energy）</span>
+        </div>
+        <div class="concept-row">
+          <span class="concept-original">八字算命</span>
+          <span class="concept-arrow">→</span>
+          <span class="concept-translated">个性与命运分析 / 自我探索工具</span>
+        </div>
+        <div class="concept-row">
+          <span class="concept-original">紫微斗数</span>
+          <span class="concept-arrow">→</span>
+          <span class="concept-translated">Purple Star Astrology / Chinese Astrology</span>
+        </div>
+        <div class="concept-row">
+          <span class="concept-original">辟邪</span>
+          <span class="concept-arrow">→</span>
+          <span class="concept-translated">消除负能量（Remove Negative Energy）</span>
+        </div>
+        <div class="concept-row">
+          <span class="concept-original">命盘</span>
+          <span class="concept-arrow">→</span>
+          <span class="concept-translated">命运地图 / 人生导航图（Destiny Chart）</span>
+        </div>
+        <div class="concept-row">
+          <span class="concept-original">五行</span>
+          <span class="concept-arrow">→</span>
+          <span class="concept-translated">能量平衡（Five Elements / Energy Balance）</span>
+        </div>
+        <div class="concept-row">
+          <span class="concept-original">招财</span>
+          <span class="concept-arrow">→</span>
+          <span class="concept-translated">吸引财富能量（Attract Prosperity）</span>
+        </div>
+      </div>
+      <div>
+        <div class="chart-container" style="margin-bottom: 20px;">
+          <div class="chart-title">本地化策略维度雷达图</div>
+          <div class="chart-desc">各策略维度的重要性评分</div>
+          <canvas id="chartLocalization"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 24px;">
+      <div class="card">
+        <div class="card-title">内容适配策略</div>
+        <p>强调"自我认知"和"心理疗愈"功能，而非"预测命运"；与西方占星进行类比说明；提供英文、马来语、印尼语等多语言版本；结合现代心理学语言重新表述命理概念。</p>
+      </div>
+      <div class="card">
+        <div class="card-title">产品设计策略</div>
+        <p>简化学习门槛，提供结构化课程体系；开发用户友好的排盘工具；结合AI技术提升个性化体验；提供个性化解读报告，降低专业门槛，让普通用户也能理解。</p>
+      </div>
+      <div class="card">
+        <div class="card-title">定价与商业策略</div>
+        <p>采用订阅制、一次性付费等多种模式；低价引流（免费内容）+ 高价转化（付费咨询）；利用社交媒体KOL种草，建立社群信任；强调"情绪价值"和"心理安慰"功能。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATA ===== -->
+  <section class="section" id="data">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div>
+        <div class="section-title">关键市场数据</div>
+        <div class="section-subtitle">全球灵性市场与玄学出海的核心数据指标</div>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom: 24px;">
+      <div class="stat-card">
+        <span class="stat-num">120亿+</span>
+        <div class="stat-label">TikTok玄学相关话题总播放量</div>
+        <div class="stat-desc">#fengshui #crystals等话题</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">4万+</span>
+        <div class="stat-label">亚马逊Fengshui关键词书籍</div>
+        <div class="stat-desc">多语言翻译版本</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">12.92亿</span>
+        <div class="stat-label">塔罗牌市场规模（美元）</div>
+        <div class="stat-desc">2023年，预计2030年达15.89亿</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">7477.5亿</span>
+        <div class="stat-label">全球家居装饰市场（美元）</div>
+        <div class="stat-desc">2024年，风水摆件同步增长</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-container">
+        <div class="chart-title">主要玄学出海产品营收对比（万美元）</div>
+        <div class="chart-desc">已公开数据的代表性产品/品牌</div>
+        <canvas id="chartRevenue"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">玄学出海产品定价区间分布</div>
+        <div class="chart-desc">按产品类型的价格带分布</div>
+        <canvas id="chartPricing"></canvas>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>数据指标</th>
+            <th>数值</th>
+            <th>来源/说明</th>
+            <th>趋势</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>全球灵性产品与服务市场规模（2024）</td>
+            <td><strong>1801.8亿美元</strong></td>
+            <td>行业研究报告</td>
+            <td><span class="tag tag-green">↑ 增长</span></td>
+          </tr>
+          <tr>
+            <td>预计2032年全球灵性市场规模</td>
+            <td><strong>2490亿美元</strong></td>
+            <td>行业预测，CAGR约4.1%</td>
+            <td><span class="tag tag-green">↑ 持续增长</span></td>
+          </tr>
+          <tr>
+            <td>TikTok #fengshui话题播放量</td>
+            <td><strong>突破30亿次</strong></td>
+            <td>TikTok平台数据</td>
+            <td><span class="tag tag-green">↑ 快速增长</span></td>
+          </tr>
+          <tr>
+            <td>Moonly App全球用户数</td>
+            <td><strong>850万</strong></td>
+            <td>AI玄学App，欧美为主</td>
+            <td><span class="tag tag-green">↑ 增长</span></td>
+          </tr>
+          <tr>
+            <td>Moonly App累计收入</td>
+            <td><strong>超1200万美元</strong></td>
+            <td>订阅制收入</td>
+            <td><span class="tag tag-green">↑ 增长</span></td>
+          </tr>
+          <tr>
+            <td>Karma and Luck年营收</td>
+            <td><strong>1610万美元</strong></td>
+            <td>风水玄学电商品牌</td>
+            <td><span class="tag tag-green">↑ 增长</span></td>
+          </tr>
+          <tr>
+            <td>Buddha Stones年销售额</td>
+            <td><strong>800万美元</strong></td>
+            <td>藏传佛教饰品品牌</td>
+            <td><span class="tag tag-green">↑ 增长</span></td>
+          </tr>
+          <tr>
+            <td>FateTell复购率</td>
+            <td><strong>30%</strong></td>
+            <td>AI命理产品，2024年数据</td>
+            <td><span class="tag tag-blue">→ 稳定</span></td>
+          </tr>
+          <tr>
+            <td>水晶产品海外溢价倍数</td>
+            <td><strong>40-46倍</strong></td>
+            <td>对比国内成本价</td>
+            <td><span class="tag tag-orange">高溢价</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== CHALLENGES ===== -->
+  <section class="section" id="challenges">
+    <div class="section-header">
+      <div class="section-icon">⚡</div>
+      <div>
+        <div class="section-title">主要挑战与困境</div>
+        <div class="section-subtitle">紫微斗数出海面临的结构性障碍</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="challenge-item">
+          <div class="challenge-icon" style="background:rgba(255,152,0,0.15);">🌐</div>
+          <div>
+            <div class="challenge-title">文化隔阂与理解障碍</div>
+            <div class="challenge-body">西方受众对天干地支、十二地支、四化等核心概念完全陌生，命理逻辑体系与西方思维方式差异巨大。需要大量"文化翻译"工作，且翻译过程中容易造成内涵流失。</div>
+          </div>
+        </div>
+        <div class="challenge-item">
+          <div class="challenge-icon" style="background:rgba(33,150,243,0.15);">🏆</div>
+          <div>
+            <div class="challenge-title">竞争格局不利</div>
+            <div class="challenge-body">西方已有成熟的占星（Western Astrology）、塔罗牌等体系，印度瑜伽、日本禅道等东方文化已先行建立品牌。中国玄学出海起步较晚，品牌积累不足，处于后发劣势。</div>
+          </div>
+        </div>
+        <div class="challenge-item">
+          <div class="challenge-icon" style="background:rgba(76,175,80,0.15);">🔬</div>
+          <div>
+            <div class="challenge-title">科学性质疑</div>
+            <div class="challenge-body">西方市场对"算命"存在科学性质疑，需要重新定位为"心理工具"而非"预测命运"。行业缺乏统一认证标准，难以建立专业公信力。</div>
+          </div>
+        </div>
+        <div class="challenge-item">
+          <div class="challenge-icon" style="background:rgba(156,39,176,0.15);">📉</div>
+          <div>
+            <div class="challenge-title">商业模式单一</div>
+            <div class="challenge-body">目前多数出海产品仅停留在"App层面"，尚未形成完整的"学说体系"。门槛低、同质化竞争严重，引流成本上升，回头客少，高端服务体系尚未完善。</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="challenge-item">
+          <div class="challenge-icon" style="background:rgba(244,67,54,0.15);">⚖️</div>
+          <div>
+            <div class="challenge-title">监管与法律风险</div>
+            <div class="challenge-body">不同国家对算命/占卜服务的法律规定不同，部分地区存在监管限制。虚假宣传风险较高，行业内存在欺诈行为损害整体形象。</div>
+          </div>
+        </div>
+        <div class="challenge-item">
+          <div class="challenge-icon" style="background:rgba(255,193,7,0.15);">🔑</div>
+          <div>
+            <div class="challenge-title">知识产权保护不足</div>
+            <div class="challenge-body">命理算法、风水理论等传统知识缺乏有效保护机制，导致同质化竞争严重。核心内容易被复制，难以形成持续竞争优势。</div>
+          </div>
+        </div>
+        <div class="challenge-item">
+          <div class="challenge-icon" style="background:rgba(0,188,212,0.15);">🌍</div>
+          <div>
+            <div class="challenge-title">文化误读风险</div>
+            <div class="challenge-body">为适应西方市场将命理重新包装为"空间能量学"，可能导致传统内涵流失。产品更多作为"东方神秘主义"的时尚符号，而非真正的文化传承，可持续性存疑。</div>
+          </div>
+        </div>
+        <div class="challenge-item">
+          <div class="challenge-icon" style="background:rgba(139,195,74,0.15);">📚</div>
+          <div>
+            <div class="challenge-title">人才与内容瓶颈</div>
+            <div class="challenge-body">既懂紫微斗数又精通英文的复合型人才稀缺，高质量英文教材匮乏。内容本地化需要大量投入，制作成本高，且效果难以保证。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;" class="chart-container">
+      <div class="chart-title">出海挑战难度评估</div>
+      <div class="chart-desc">各类挑战的克服难度与影响程度（满分10分）</div>
+      <canvas id="chartChallenges" style="max-height: 280px;"></canvas>
+    </div>
+  </section>
+
+  <!-- ===== TRENDS ===== -->
+  <section class="section" id="trends">
+    <div class="section-header">
+      <div class="section-icon">🚀</div>
+      <div>
+        <div class="section-title">未来发展趋势</div>
+        <div class="section-subtitle">紫微斗数出海的五大核心趋势预判</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 24px;">
+      <div class="trend-card">
+        <div class="trend-icon">🤖</div>
+        <div class="trend-title">AI技术深度融合</div>
+        <div class="trend-body">AI个性化命盘解读将成主流，大模型与传统命理知识库结合，自动化报告生成降低服务成本。AI不仅提升效率，还能通过机器学习持续优化预测模型，为海外用户提供更个性化的体验。</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">🧘</div>
+        <div class="trend-title">心理健康赛道融合</div>
+        <div class="trend-body">将命理服务定位为"情绪疗愈"工具，与冥想、正念、心理咨询等结合。订阅制服务模式将成为主流，用户将命理视为日常心理健康管理的一部分，提升用户黏性与复购率。</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">🎓</div>
+        <div class="trend-title">教育体系完善</div>
+        <div class="trend-body">建立国际认可的命理师认证体系，开发标准化英文教材，在线学习平台规模化运营。随着教育体系完善，将吸引更多非华人学习者，扩大紫微斗数的全球影响力。</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">🎨</div>
+        <div class="trend-title">文化IP跨界融合</div>
+        <div class="trend-body">从"算命服务"升级为"东方文化IP"，与影视、游戏、文创产品跨界融合。打造有影响力的命理师个人品牌，通过IP授权等方式实现多元化商业变现。</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">🌏</div>
+        <div class="trend-title">区域深耕差异化</div>
+        <div class="trend-body">东南亚深化华人社区服务，开拓本地族群市场；欧美聚焦Z世代，以"灵性消费"为切入点；日韩结合当地文化习惯进行适配。差异化的区域策略将提升整体出海成功率。</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-icon">📋</div>
+        <div class="trend-title">行业规范化发展</div>
+        <div class="trend-body">随着市场规模扩大，行业将逐步走向规范，相关认证体系和服务标准将建立。透明化、专业化的运营将成为头部品牌的核心竞争力，推动整个行业健康发展。</div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">全球灵性市场与紫微斗数出海增长预测（2020-2032）</div>
+      <div class="chart-desc">基于行业数据的趋势预测，单位：亿美元</div>
+      <canvas id="chartForecast" style="max-height: 280px;"></canvas>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>紫微斗数出海研究报告 · 项目方：TASKYO · 数据来源：行业研究报告、公开媒体报道、平台数据 · 报告日期：2026年2月</p>
+  <p style="margin-top:8px;opacity:0.6;">本报告仅供研究参考，市场数据来源于公开资料，不构成投资建议。</p>
+</footer>
+
+<script>
+// ===== CHART DEFAULTS =====
+Chart.defaults.color = '#A090C0';
+Chart.defaults.borderColor = '#3A2860';
+Chart.defaults.font.family = "'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif";
+
+const COLORS = {
+  purple: 'rgba(107,63,160,0.8)',
+  purpleLight: 'rgba(155,111,208,0.8)',
+  gold: 'rgba(201,162,39,0.8)',
+  goldLight: 'rgba(240,208,112,0.8)',
+  blue: 'rgba(33,150,243,0.8)',
+  green: 'rgba(76,175,80,0.8)',
+  orange: 'rgba(255,152,0,0.8)',
+  red: 'rgba(244,67,54,0.8)',
+  teal: 'rgba(0,188,212,0.8)',
+};
+
+// 1. Product Type Doughnut
+new Chart(document.getElementById('chartProductType'), {
+  type: 'doughnut',
+  data: {
+    labels: ['教育培训课程', '数字APP产品', '社交媒体内容', '实体书籍出版', '玄学电商产品', 'AI命理服务'],
+    datasets: [{
+      data: [30, 20, 25, 10, 10, 5],
+      backgroundColor: [COLORS.purple, COLORS.gold, COLORS.blue, COLORS.green, COLORS.orange, COLORS.teal],
+      borderWidth: 2,
+      borderColor: '#1A1230',
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'right', labels: { padding: 12, font: { size: 12 } } },
+    },
+    cutout: '60%',
+  }
+});
+
+// 2. Market Size Line
+new Chart(document.getElementById('chartMarketSize'), {
+  type: 'line',
+  data: {
+    labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026', '2028', '2030', '2032'],
+    datasets: [{
+      label: '全球灵性市场（亿美元）',
+      data: [1450, 1520, 1600, 1700, 1802, 1880, 1960, 2150, 2320, 2490],
+      borderColor: COLORS.gold,
+      backgroundColor: 'rgba(201,162,39,0.1)',
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: COLORS.gold,
+      pointRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: '#2A1E50' }, ticks: { callback: v => v + '亿' } },
+      x: { grid: { color: '#2A1E50' } }
+    }
+  }
+});
+
+// 3. Schools Radar
+new Chart(document.getElementById('chartSchools'), {
+  type: 'radar',
+  data: {
+    labels: ['海外影响力', '英文内容', '在线课程', '东南亚传播', '欧美传播', '学术认可'],
+    datasets: [
+      {
+        label: '飞星四化派',
+        data: [80, 75, 85, 90, 60, 50],
+        borderColor: COLORS.gold,
+        backgroundColor: 'rgba(201,162,39,0.15)',
+        pointBackgroundColor: COLORS.gold,
+      },
+      {
+        label: '中州派',
+        data: [70, 60, 70, 75, 45, 65],
+        borderColor: COLORS.purple,
+        backgroundColor: 'rgba(107,63,160,0.15)',
+        pointBackgroundColor: COLORS.purple,
+      },
+      {
+        label: '北派/南派',
+        data: [50, 40, 55, 65, 35, 40],
+        borderColor: COLORS.blue,
+        backgroundColor: 'rgba(33,150,243,0.1)',
+        pointBackgroundColor: COLORS.blue,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      r: {
+        grid: { color: '#3A2860' },
+        pointLabels: { font: { size: 11 } },
+        ticks: { display: false },
+        min: 0, max: 100,
+      }
+    },
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } }
+  }
+});
+
+// 4. Region Bar
+new Chart(document.getElementById('chartRegion'), {
+  type: 'bar',
+  data: {
+    labels: ['东南亚华人', '欧美华人', '欧美非华人', '日韩市场', '中东市场'],
+    datasets: [
+      {
+        label: '市场成熟度',
+        data: [90, 65, 45, 35, 25],
+        backgroundColor: COLORS.purple,
+        borderRadius: 6,
+      },
+      {
+        label: '增长潜力',
+        data: [60, 75, 85, 70, 65],
+        backgroundColor: COLORS.gold,
+        borderRadius: 6,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { grid: { color: '#2A1E50' }, max: 100, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false } }
+    },
+    plugins: { legend: { position: 'top', labels: { font: { size: 12 }, padding: 12 } } }
+  }
+});
+
+// 5. Users Bar
+new Chart(document.getElementById('chartUsers'), {
+  type: 'bar',
+  data: {
+    labels: ['18-25岁\n(Z世代)', '26-35岁\n(千禧一代)', '36-45岁\n(中坚力量)', '46-55岁\n(成熟用户)', '55岁以上'],
+    datasets: [
+      {
+        label: '海外华人用户占比',
+        data: [20, 35, 28, 12, 5],
+        backgroundColor: COLORS.purple,
+        borderRadius: 4,
+      },
+      {
+        label: '欧美非华人用户占比',
+        data: [40, 35, 15, 7, 3],
+        backgroundColor: COLORS.gold,
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { grid: { color: '#2A1E50' }, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false } }
+    },
+    plugins: { legend: { position: 'top', labels: { font: { size: 12 }, padding: 12 } } }
+  }
+});
+
+// 6. Channels Doughnut
+new Chart(document.getElementById('chartChannels'), {
+  type: 'doughnut',
+  data: {
+    labels: ['教育培训机构', '社交媒体内容', '数字APP', '电商产品', '实体出版', 'AI服务'],
+    datasets: [{
+      data: [35, 28, 18, 10, 6, 3],
+      backgroundColor: [COLORS.purple, COLORS.blue, COLORS.gold, COLORS.orange, COLORS.green, COLORS.teal],
+      borderWidth: 2,
+      borderColor: '#1A1230',
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'right', labels: { padding: 12, font: { size: 12 } } },
+    },
+    cutout: '55%',
+  }
+});
+
+// 7. Localization Radar
+new Chart(document.getElementById('chartLocalization'), {
+  type: 'radar',
+  data: {
+    labels: ['概念转换', '语言适配', '产品简化', '价格本地化', '文化包装', '社媒传播', '心理定位'],
+    datasets: [{
+      label: '策略重要性',
+      data: [95, 85, 80, 70, 90, 88, 92],
+      borderColor: COLORS.gold,
+      backgroundColor: 'rgba(201,162,39,0.15)',
+      pointBackgroundColor: COLORS.gold,
+      pointRadius: 5,
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      r: {
+        grid: { color: '#3A2860' },
+        pointLabels: { font: { size: 11 } },
+        ticks: { display: false },
+        min: 0, max: 100,
+      }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 8. Revenue Bar
+new Chart(document.getElementById('chartRevenue'), {
+  type: 'bar',
+  data: {
+    labels: ['Karma and Luck', 'Buddha Stones', 'Moonly App', 'FateTell\n(估算)', 'Dear Modern\n(带货估算)'],
+    datasets: [{
+      label: '年营收（万美元）',
+      data: [1610, 800, 1200, 100, 50],
+      backgroundColor: [COLORS.gold, COLORS.purple, COLORS.blue, COLORS.green, COLORS.orange],
+      borderRadius: 8,
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { grid: { color: '#2A1E50' }, ticks: { callback: v => v + '万' } },
+      x: { grid: { display: false } }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 9. Pricing Bar
+new Chart(document.getElementById('chartPricing'), {
+  type: 'bar',
+  data: {
+    labels: ['免费内容\n(引流)', '低价产品\n($5-20)', '中价产品\n($20-100)', '高价课程\n($100-500)', '专业咨询\n($500+)'],
+    datasets: [{
+      label: '市场参与比例(%)',
+      data: [45, 20, 20, 10, 5],
+      backgroundColor: [COLORS.teal, COLORS.green, COLORS.gold, COLORS.purple, COLORS.red],
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { grid: { color: '#2A1E50' }, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false } }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 10. Challenges Bar
+new Chart(document.getElementById('chartChallenges'), {
+  type: 'bar',
+  data: {
+    labels: ['文化隔阂', '竞争格局', '科学性质疑', '商业模式', '监管风险', '知识产权', '人才瓶颈'],
+    datasets: [
+      {
+        label: '克服难度',
+        data: [8.5, 7.5, 7.0, 6.5, 6.0, 7.0, 8.0],
+        backgroundColor: COLORS.red,
+        borderRadius: 4,
+      },
+      {
+        label: '影响程度',
+        data: [9.0, 8.0, 7.5, 8.5, 6.5, 6.0, 7.5],
+        backgroundColor: COLORS.orange,
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    indexAxis: 'y',
+    scales: {
+      x: { grid: { color: '#2A1E50' }, max: 10 },
+      y: { grid: { display: false } }
+    },
+    plugins: { legend: { position: 'top', labels: { font: { size: 12 }, padding: 12 } } }
+  }
+});
+
+// 11. Forecast Line
+new Chart(document.getElementById('chartForecast'), {
+  type: 'line',
+  data: {
+    labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027', '2028', '2030', '2032'],
+    datasets: [
+      {
+        label: '全球灵性市场（亿美元）',
+        data: [1450, 1520, 1600, 1700, 1802, 1880, 1960, 2050, 2150, 2320, 2490],
+        borderColor: COLORS.gold,
+        backgroundColor: 'rgba(201,162,39,0.08)',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 3,
+        yAxisID: 'y',
+      },
+      {
+        label: '玄学出海产品市场（亿美元，估算）',
+        data: [5, 8, 15, 30, 55, 90, 140, 200, 280, 450, 650],
+        borderColor: COLORS.purple,
+        backgroundColor: 'rgba(107,63,160,0.08)',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 3,
+        yAxisID: 'y1',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    interaction: { mode: 'index', intersect: false },
+    scales: {
+      y: {
+        type: 'linear',
+        position: 'left',
+        grid: { color: '#2A1E50' },
+        ticks: { callback: v => v + '亿' }
+      },
+      y1: {
+        type: 'linear',
+        position: 'right',
+        grid: { drawOnChartArea: false },
+        ticks: { callback: v => v + '亿' }
+      },
+      x: { grid: { color: '#2A1E50' } }
+    },
+    plugins: { legend: { position: 'top', labels: { font: { size: 12 }, padding: 12 } } }
+  }
+});
+
+// ===== NAV ACTIVE STATE =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
